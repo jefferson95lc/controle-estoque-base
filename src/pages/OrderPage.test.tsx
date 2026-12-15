@@ -15,12 +15,14 @@ const app = vi.hoisted(() => ({
   loading: false,
 }));
 vi.mock('@/store/AppContext', () => ({ useApp: () => app }));
-vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }));
+const auth = vi.hoisted(() => ({ user: { id: 'u1' }, isMaster: false }));
+vi.mock('@/hooks/useAuth', () => ({ useAuth: () => auth }));
 const history = vi.hoisted(() => ({ save: vi.fn(), list: vi.fn() }));
 vi.mock('@/lib/orderHistory', () => ({ saveOrderHistory: history.save, listOrderHistory: history.list, HISTORY_PAGE_SIZE: 50 }));
 
 describe('Pedido isolado dos lançamentos de estoque', () => {
   beforeEach(() => {
+    auth.isMaster = false;
     history.save.mockReset().mockImplementation(async record => ({ ...record, created_at: '2026-11-23T14:31:00Z' }));
     history.list.mockReset().mockResolvedValue([]);
     app.activeCenterId = 'f1';
@@ -32,6 +34,20 @@ describe('Pedido isolado dos lançamentos de estoque', () => {
       { type: 'entrada', date: today, quantity: 500, productId: 'p1', costCenterId: 'f1' },
       { type: 'saida', date: '2000-01-01', quantity: 800, productId: 'p1', costCenterId: 'f1' },
     ];
+  });
+  it.each([['Master', true], ['Comum', false]] as const)('%s pode incluir e validar produto sem consumo no período', async (_profile, isMaster) => {
+    auth.isMaster = isMaster;
+    render(<OrderPage />);
+    fireEvent.click(screen.getByRole('combobox'));
+    fireEvent.click(screen.getByRole('option', { name: 'Máscara · SKU2' }));
+    const include = screen.getByRole('button', { name: 'Incluir produto' });
+    expect(include).toBeEnabled();
+    fireEvent.click(include);
+    fireEvent.change(screen.getByLabelText('Quantidade de Máscara'), { target: { value: '10' } });
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Validar Máscara' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Gerar pedido final' }));
+    await waitFor(() => expect(history.save).toHaveBeenCalledTimes(1));
+    expect(history.save.mock.calls[0][0]).toMatchObject({ created_by: 'u1', center_ids: ['f1'], order: { items: [{ productId: 'p2', quantity: 10 }] } });
   });
   it('conta apenas saídas no período e na filial escolhida', async () => {
     render(<OrderPage />);
