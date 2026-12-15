@@ -1,5 +1,5 @@
 # Pedido
-- [ ] Investigar a dificuldade de inclusão de produtos em Pedido para todos os perfis — aguardando identificação do comportamento observado; a opção atual não restringe perfil.
+- [ ] Investigar opção de inclusão ausente no perfil Comum — código atual e publicado não ocultam por perfil, testes Master/Comum passam; aguarda imagem da tela afetada e sessão externa para reproduzir.
 - [x] Adicionar exclusão individual de pedidos com confirmação restrita ao Master e fornecer SQL de permissão para produção externa.
 - [ ] Ativar permissão de exclusão Master na produção externa — depende da execução do SQL adicional fornecido.
 - [x] Incluir salvamento de pedidos completos, consulta por filial e reexportação XLS/PDF em histórico compartilhado.
