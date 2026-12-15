@@ -49,6 +49,12 @@ describe('Pedido isolado dos lançamentos de estoque', () => {
     await waitFor(() => expect(history.save).toHaveBeenCalledTimes(1));
     expect(history.save.mock.calls[0][0]).toMatchObject({ created_by: 'u1', center_ids: ['f1'], order: { items: [{ productId: 'p2', quantity: 10 }] } });
   });
+  it('lista os materiais em ordem alfabética mesmo quando a sugestão é maior no segundo item', () => {
+    app.movements = [...app.movements, { type: 'saida', date: new Date().toISOString(), quantity: 900, productId: 'p2', costCenterId: 'f1' }];
+    render(<OrderPage />);
+    const names = screen.getAllByRole('checkbox', { name: /^Validar / }).map(cb => cb.getAttribute('aria-label')?.replace('Validar ', ''));
+    expect(names).toEqual(['Luva PP', 'Máscara']);
+  });
   it('conta apenas saídas no período e na filial escolhida', async () => {
     render(<OrderPage />);
     const row = screen.getByText('Luva PP').closest('tr');

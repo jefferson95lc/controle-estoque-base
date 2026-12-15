@@ -64,7 +64,7 @@ export default function OrderPage() {
       const quantity = edits[p.id] === undefined ? suggestion : Number(edits[p.id]);
       return { p, consumption, stock, suggestion, quantity, average: weeklyAverage(consumption, periodDays) };
     }).filter(r => !removed.has(r.p.id) && (r.consumption > 0 || added.has(r.p.id)))
-      .sort((a, b) => b.suggestion - a.suggestion || a.p.name.localeCompare(b.p.name));
+      .sort((a, b) => a.p.name.localeCompare(b.p.name, 'pt-BR'));
   }, [products, movements, filiais, activeCenterId, consolidated, start, end, valid, periodDays, weeks, getStock, edits, added, removed]);
 
   const selectedRows = rows.filter(r => selected.has(r.p.id));
