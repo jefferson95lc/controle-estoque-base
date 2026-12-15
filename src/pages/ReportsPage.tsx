@@ -54,6 +54,7 @@ export default function ReportsPage() {
 
   const getProductName = (id: string) => products.find(p => p.id === id)?.name || '—';
   const getCenterName = (id?: string) => id ? (costCenters.find(c => c.id === id)?.name || '—') : '—';
+  const getProductCategory = (id: string) => products.find(p => p.id === id)?.category || '—';
   const getUserEmail = (userId?: string) => userId ? (userMap[userId] || '—') : '—';
 
   const formatBRL = (v?: number) =>
@@ -66,6 +67,7 @@ export default function ReportsPage() {
       return {
         'Data': format(parseISO(m.date), 'dd/MM/yyyy', { locale: ptBR }),
         'Produto': getProductName(m.productId),
+        'Categoria': getProductCategory(m.productId),
         'Tipo': m.type === 'entrada' ? 'Entrada' : m.type === 'saida' ? 'Saída' : 'Transferência',
         'Centro de Custo': m.type === 'transferencia'
           ? `${getCenterName(m.costCenterId)} → ${getCenterName(m.destinationCenterId)}`
@@ -79,7 +81,7 @@ export default function ReportsPage() {
       };
     });
     const ws = XLSX.utils.json_to_sheet(data);
-    ws['!cols'] = [{ wch: 18 }, { wch: 30 }, { wch: 16 }, { wch: 30 }, { wch: 10 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 25 }, { wch: 30 }];
+    ws['!cols'] = [{ wch: 18 }, { wch: 30 }, { wch: 25 }, { wch: 16 }, { wch: 30 }, { wch: 10 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 25 }, { wch: 30 }];
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Relatório');
     XLSX.writeFile(wb, `relatorio_movimentacoes_${format(new Date(), 'yyyyMMdd')}.xlsx`);

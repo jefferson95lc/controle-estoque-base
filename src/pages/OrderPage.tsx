@@ -92,7 +92,7 @@ export default function OrderPage() {
   const generate = () => {
     if (!canGenerate || !start || !end || savingRef.current) return;
     const order: FinalOrder = { scope, start: format(start, 'dd/MM/yyyy'), end: format(end, 'dd/MM/yyyy'), weeks: Number(weeks),
-      items: selectedRows.map(r => ({ productId: r.p.id, name: r.p.name, sku: r.p.sku, unit: r.p.unit, quantity: r.quantity })) };
+      items: selectedRows.map(r => ({ productId: r.p.id, name: r.p.name, sku: r.p.sku, category: r.p.category, unit: r.p.unit, quantity: r.quantity })) };
     setFinalOrder(order);
     if (!user) { setSaveError('Entre novamente no sistema para salvar o histórico.'); return; }
     const record: OrderHistoryInsert = { id: crypto.randomUUID(), created_by: user.id, center_ids: historyCenters, order };

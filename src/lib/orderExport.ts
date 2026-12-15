@@ -2,17 +2,17 @@ import * as XLSX from 'xlsx';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 
-export interface FinalOrderItem { productId: string; name: string; sku: string; unit: string; quantity: number }
+export interface FinalOrderItem { productId: string; name: string; sku: string; category?: string; unit: string; quantity: number }
 export interface FinalOrder { scope: string; start: string; end: string; weeks: number; items: FinalOrderItem[] }
 
 export function createOrderWorkbook(order: FinalOrder) {
   const ws = XLSX.utils.aoa_to_sheet([
     ['Pedido — Odontoart Stock Pro'],
     ['Centro de custo', order.scope], ['Período de referência', `${order.start} a ${order.end}`],
-    ['Semanas', order.weeks], [], ['Produto', 'SKU', 'Unidade', 'Quantidade'],
-    ...order.items.map(i => [i.name, i.sku, i.unit, i.quantity]),
+    ['Semanas', order.weeks], [], ['Produto', 'SKU', 'Categoria', 'Unidade', 'Quantidade'],
+    ...order.items.map(i => [i.name, i.sku, i.category || '—', i.unit, i.quantity]),
   ]);
-  ws['!cols'] = [{ wch: 55 }, { wch: 30 }, { wch: 15 }, { wch: 15 }];
+  ws['!cols'] = [{ wch: 55 }, { wch: 30 }, { wch: 30 }, { wch: 15 }, { wch: 15 }];
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'Pedido');
   return wb;

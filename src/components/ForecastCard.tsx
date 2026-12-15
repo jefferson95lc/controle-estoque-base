@@ -52,6 +52,7 @@ export default function ForecastCard() {
     const data = rows.map(r => ({
       'Produto': r.p.name,
       'SKU': r.p.sku,
+      'Categoria': r.p.category,
       'Unidade': r.p.unit,
       'Consumo 90d': r.consumo90,
       'Média/dia': Number(r.mediaDiaria.toFixed(4)),

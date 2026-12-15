@@ -1,4 +1,5 @@
 # Pedido
+- [x] Incluir a coluna Categoria em todas as exportações XLS: movimentações, previsão de consumo, produtos e pedido final/histórico.
 - [ ] Investigar opção de inclusão ausente no perfil Comum — código atual e publicado não ocultam por perfil, testes Master/Comum passam; aguarda imagem da tela afetada e sessão externa para reproduzir.
 - [x] Adicionar exclusão individual de pedidos com confirmação restrita ao Master e fornecer SQL de permissão para produção externa.
 - [ ] Ativar permissão de exclusão Master na produção externa — depende da execução do SQL adicional fornecido.

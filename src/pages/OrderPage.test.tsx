@@ -4,8 +4,8 @@ import OrderPage from './OrderPage';
 
 const app = vi.hoisted(() => ({
   products: [
-    { id: 'p1', name: 'Luva PP', sku: 'SKU1', unit: 'cx' },
-    { id: 'p2', name: 'Máscara', sku: 'SKU2', unit: 'un' },
+    { id: 'p1', name: 'Luva PP', sku: 'SKU1', category: 'EPI', unit: 'cx' },
+    { id: 'p2', name: 'Máscara', sku: 'SKU2', category: 'Descartáveis', unit: 'un' },
   ],
   movements: [] as Array<{ type: string; date: string; quantity: number; productId: string; costCenterId: string }>,
   filiais: [{ id: 'f1', name: 'Bezerra' }, { id: 'f2', name: 'Sobral' }],
@@ -70,7 +70,7 @@ describe('Pedido isolado dos lançamentos de estoque', () => {
     expect(within(final).getByText('12')).toBeInTheDocument();
     expect(within(final).queryByText('Máscara')).not.toBeInTheDocument();
     await waitFor(() => expect(history.save).toHaveBeenCalledTimes(1));
-    expect(history.save.mock.calls[0][0]).toMatchObject({ created_by: 'u1', center_ids: ['f1'], order: { scope: 'Bezerra', weeks: 4, items: [{ productId: 'p1', name: 'Luva PP', quantity: 12 }] } });
+    expect(history.save.mock.calls[0][0]).toMatchObject({ created_by: 'u1', center_ids: ['f1'], order: { scope: 'Bezerra', weeks: 4, items: [{ productId: 'p1', name: 'Luva PP', category: 'EPI', quantity: 12 }] } });
     fireEvent.change(screen.getByLabelText('Quantidade de Luva PP'), { target: { value: '13' } });
     expect(screen.queryByRole('heading', { name: 'Pedido final' })).not.toBeInTheDocument();
   });
